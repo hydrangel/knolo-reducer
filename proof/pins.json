@@ -1,0 +1,27 @@
+[
+  {
+    "mask": 0,
+    "sha256": "856273278955ccfa7fa7307eb63d0a7a3f3535fb932fa325990470e0d1e3c63c",
+    "stateRoot": "sha256-9a6f19d98ff77dc9b53183d1b86072130b0d0859a304c050c6d9d6829979e73a"
+  },
+  {
+    "mask": 3,
+    "sha256": "cbf5a626717c33419a9936fc52e5675f5907dd7ad28f1320e697932d24f79e15",
+    "stateRoot": "sha256-9d224f47c8e8c666d8bffabc1a382ed8ad2c48c25a4ff99cd7e184f94af3116f"
+  },
+  {
+    "mask": 6,
+    "sha256": "80245db99e81d16ef11b01bb80a15294e452670b601607dd5fb2187768c69a5b",
+    "stateRoot": "sha256-444db414acb987c0a599207ca00d572a18913fc72bd668d848489f67a8eff880"
+  },
+  {
+    "mask": 13,
+    "sha256": "d2a5bbb9a2fc254098a7b2a70cfe6cbc5e98efc901ae7a6ab6903b3995f06004",
+    "stateRoot": "sha256-f7e029f3edf74baeaa95e69d8fea354553f7e89f184ac34af1031f03892c5fa2"
+  },
+  {
+    "mask": 15,
+    "sha256": "2d49ab40825b1cb078e4725ba8f9de3748b5f02df331113f3585782f7fbac912",
+    "stateRoot": "sha256-c165ce3a793720e13d40a7e538781b3bdfd3081062b5fe29cb66ab0c53db626f"
+  }
+]

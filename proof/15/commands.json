@@ -1,0 +1,71 @@
+[
+  {
+    "id": "finish",
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_2ec18e79d24440cdb9b5f8a7",
+      "byteSha256": "2d49ab40825b1cb078e4725ba8f9de3748b5f02df331113f3585782f7fbac912",
+      "stateRoot": "sha256-c165ce3a793720e13d40a7e538781b3bdfd3081062b5fe29cb66ab0c53db626f",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-ff04d2ae6d71c19035668e642a88a89d51458dbdf2229186597aadefcb820bd1",
+      "pack": {
+        "byteSha256": "2d49ab40825b1cb078e4725ba8f9de3748b5f02df331113f3585782f7fbac912",
+        "stateRoot": "sha256-c165ce3a793720e13d40a7e538781b3bdfd3081062b5fe29cb66ab0c53db626f"
+      }
+    }
+  },
+  {
+    "id": "total",
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_d113ba1740254876b5d4548f",
+      "byteSha256": "2d49ab40825b1cb078e4725ba8f9de3748b5f02df331113f3585782f7fbac912",
+      "stateRoot": "sha256-c165ce3a793720e13d40a7e538781b3bdfd3081062b5fe29cb66ab0c53db626f",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-6e1a0d8075a0eba44d441574d9a01d9ac59b83570ee3939df59f013759a656cd",
+      "pack": {
+        "byteSha256": "2d49ab40825b1cb078e4725ba8f9de3748b5f02df331113f3585782f7fbac912",
+        "stateRoot": "sha256-c165ce3a793720e13d40a7e538781b3bdfd3081062b5fe29cb66ab0c53db626f"
+      }
+    }
+  },
+  {
+    "id": "rank",
+    "verify": {
+      "ok": true,
+      "version": "knolo-receipt-bundle-v1",
+      "type": "openclaw-knolo-query-v1",
+      "receiptId": "qr_5d60a358f0db459a8a57a8a7",
+      "byteSha256": "2d49ab40825b1cb078e4725ba8f9de3748b5f02df331113f3585782f7fbac912",
+      "stateRoot": "sha256-c165ce3a793720e13d40a7e538781b3bdfd3081062b5fe29cb66ab0c53db626f",
+      "principal": "box:reader",
+      "redactedCaller": true,
+      "integrity": "record-and-replay",
+      "decision": "allow"
+    },
+    "cite": {
+      "version": "knolo-verified-answer-v1",
+      "bundleSha256": "sha256-93b23b47492474c9dff3dde45959bfc07b9414fa5a6f0d4d45e95ac16f0eb113",
+      "pack": {
+        "byteSha256": "2d49ab40825b1cb078e4725ba8f9de3748b5f02df331113f3585782f7fbac912",
+        "stateRoot": "sha256-c165ce3a793720e13d40a7e538781b3bdfd3081062b5fe29cb66ab0c53db626f"
+      }
+    }
+  }
+]

@@ -1,0 +1,71 @@
+{
+  "title": "SQLite window recipes",
+  "base": [
+    "closing.md",
+    "scan.md",
+    "readings.md",
+    "ranks.md",
+    "intervals.md",
+    "batches.md"
+  ],
+  "edits": [
+    {
+      "id": "A",
+      "label": "Last nonempty input",
+      "files": {
+        "last-value.md": "last-value.md"
+      }
+    },
+    {
+      "id": "B",
+      "label": "Compare both ends",
+      "files": {
+        "value-window.md": "value-window.md"
+      }
+    },
+    {
+      "id": "C",
+      "label": "Carry the final reading",
+      "files": {
+        "last-value-window.md": "last-value-window.md"
+      }
+    },
+    {
+      "id": "D",
+      "label": "Previous observation",
+      "files": {
+        "offsets.md": "offsets.md"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "finish",
+      "query": "last value window",
+      "limit": 2,
+      "includes": "UNBOUNDED FOLLOWING",
+      "source": [
+        "closing.md",
+        "last-value-window.md"
+      ]
+    },
+    {
+      "id": "total",
+      "query": "window total peers",
+      "limit": 2,
+      "includes": "ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+      "source": [
+        "scan.md"
+      ]
+    },
+    {
+      "id": "rank",
+      "query": "dense rank gap",
+      "limit": 1,
+      "includes": "DENSE_RANK()",
+      "source": [
+        "ranks.md"
+      ]
+    }
+  ]
+}

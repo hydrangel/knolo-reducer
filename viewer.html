@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Knolo Reducer · Search replay</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152922;--sub:#526860;--line:#ced7ce;--bg:#f5f6ef;--green:#126148;--leaf:#e0efe2;--red:#a53a19;--apricot:#ffe7d9;--mono:ui-monospace,Consolas,'Liberation Mono',monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.47 system-ui,sans-serif}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+button{border:1px solid var(--line);background:#fff;padding:.45rem .72rem;border-radius:8px;line-height:1.3;text-align:left;transition:background-color .1s}
+button:hover{border-color:var(--green);box-shadow:0 1px 3px #10291820}
+button:focus-visible,summary:focus-visible{outline:3px solid #e78140;outline-offset:3px}
+main,header>div,footer{width:min(1190px,92%);margin:auto}
+header{background:#142d26;color:#fff}
+header>div,.brand,.spread,.actions,.hits,.pin,.meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,.spread{justify-content:space-between}
+header>div{min-height:64px;padding:12px 0}
+.brand{letter-spacing:-.03em;font-size:19px;font-weight:680}
+header .tag{color:#cde8d3}
+.tag,.tiny{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tiny{color:var(--sub)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4.2vw,54px);letter-spacing:-.052em;line-height:1.12;margin:5px 0 10px;font-weight:690}
+h2{font-size:19px;letter-spacing:-.03em;font-weight:670}
+h3{font:600 17px/1.3 var(--mono);overflow-wrap:anywhere}
+.intro{padding:31px 0 25px}
+.note{font-size:14px;color:var(--sub)}
+main p,dialog p{overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:minmax(284px,32%) 1fr;gap:20px;align-items:start}
+.panel{border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.pad,.row,.heading{padding:19px 22px}
+.heading,.row+.row{border-top:1px solid var(--line)}
+.heading{border-top:0;border-bottom:1px solid var(--line);background:#fafbf7}
+.actions{gap:7px}
+.actions button,.trigger,.caption{font-size:13px;font-weight:550}
+#edits{display:grid;gap:8px;margin:17px 0}
+.edit{display:grid;align-items:center;gap:12px;grid-template-columns:30px 1fr 17px;min-height:64px;padding:10px 12px}
+.edit[aria-pressed=true]{background:#e7f2e7;border-color:#9fc1ab}
+.edit .key{font:600 15px var(--mono);display:grid;place-content:center;border:1px solid var(--line);height:30px;border-radius:5px}
+.edit[aria-pressed=true] .key{color:white;background:var(--green);border-color:var(--green)}
+.edit strong,.edit small{display:block;font-size:14px}
+.edit small{font:12px/1.5 var(--mono);color:var(--sub);margin-top:3px;overflow-wrap:anywhere}
+.edit .mark{font-size:19px;color:var(--green);text-align:center}
+#repairs{margin-top:13px}
+#repairs button{background:var(--ink);color:#fff;padding:.62rem .8rem}
+.separator{border-top:1px solid var(--line);margin:18px 0}
+.chip,.hit{display:inline-flex;align-items:center;gap:7px;border-radius:6px;background:#f0f2ee;color:#425349;padding:6px 10px;font:13px/1.32 var(--mono);max-width:100%;overflow-wrap:anywhere}
+.chip{font-weight:650}
+.pass,.hit.pass{background:var(--leaf);color:var(--green)}
+.miss{background:var(--apricot);color:var(--red)}
+.hits,.pin{gap:7px;margin-top:10px}
+.pin{margin:0;flex-wrap:nowrap;align-items:start}
+.pin .rank{font:13px/1.5 var(--mono)}
+button.hit{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;border:1px solid transparent}
+dialog{color:var(--ink);width:min(92%,680px);max-height:85svh;padding:0;border:0;border-radius:14px;box-shadow:0 20px 80px #0e2b2660}
+dialog::backdrop{background:#081c18a3}
+dialog .heading{position:sticky;top:0}
+dialog h2{overflow-wrap:anywhere;max-width:80%}
+dialog pre{padding:15px 17px;background:#f4f6ef;border-radius:8px}
+#bytes{font:12px/1.5 var(--mono);margin-top:12px}
+dialog mark{background:#daef86;color:#18280d;border-radius:2px}
+.caption{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--sub);margin-top:12px}
+.trigger{padding:4px 8px;color:var(--red);border-color:#d9ae99;font-family:var(--mono)}
+.snip{font:13px/1.5 var(--mono);overflow-wrap:anywhere;color:var(--ink)}
+.strip{margin-top:20px}
+#matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px;margin:15px 0 10px}
+.state{min-height:52px;text-align:center;font:600 12px/1.3 var(--mono);padding:.4rem .2rem;overflow-wrap:anywhere}
+.state[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.meter{gap:3px;justify-content:center;margin-top:5px}
+.meter i{height:5px;width:9px;background:var(--green);border-radius:2px}
+.meter .bad{background:var(--red);height:8px;width:8px;border-radius:100%}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+summary{font-weight:580}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 var(--mono);margin-bottom:4px}
+footer{padding:18px 0 32px}
+#scores{scroll-margin-top:1rem}
+@media(max-width:840px){.layout{grid-template-columns:1fr;gap:14px}#edits{grid-template-columns:1fr 1fr}.intro{padding:21px 0}.pad,.row,.heading{padding:16px}#matrix{grid-template-columns:repeat(auto-fit,minmax(50px,1fr))}}
+@media(max-width:560px){body{font-size:15px}#edits{grid-template-columns:1fr;gap:6px}.edit{min-height:50px;padding:8px}.spread{gap:8px}.tag{font-size:10px}.brand{font-size:16px}.brand svg{width:25px}h3{font-size:15px}.row,.pad,.heading{padding:14px}#matrix{grid-template-columns:repeat(4,1fr)}.edit small{font-size:11px}.note{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><svg width="32" height="30" viewBox="0 0 32 30" fill="none" aria-hidden="true"><path d="M2 8 16 1l14 7-14 7L2 8Z" fill="#deef84"/><path d="m2 15 14 7 14-7M2 22l14 7 14-7" stroke="#deef84" stroke-width="2.4"/></svg>Knolo Reducer</div>
+  <span class="tag" id="stats"></span>
+</div></header>
+<main>
+  <section class="intro">
+    <div id="name" class="tiny"></div>
+    <h1>What pushed the answer out?</h1>
+    <p>Toggle an edit to inspect a recorded build. A hit passes when an allowed source shows the requested text in its excerpt.</p>
+  </section>
+  <div class="layout">
+    <section class="panel pad">
+      <div class="spread"><h2>Edits in this build</h2><div class="actions" id="jump"></div></div>
+      <div id="edits"></div>
+      <div class="separator"></div>
+      <h2>Restore every check</h2>
+      <p class="note" id="rollbackHint">Try a minimal rollback from the full release.</p>
+      <div id="repairs" class="actions"></div>
+    </section>
+    <section class="panel" id="scores">
+      <div class="heading spread"><h2 id="resultTitle">Ranked results</h2><span class="chip" id="score" role="status" aria-live="polite"></span></div>
+      <div id="results"></div>
+    </section>
+  </div>
+  <section class="panel pad strip">
+    <div class="spread"><h2>All builds</h2><span class="tiny" id="selected"></span></div>
+    <div id="matrix"></div>
+    <p class="note">Each tile is a recorded build. A bar means a pass and a dot means a miss, in query order. Choose any build to inspect it.</p>
+    <details><summary>Image pin and result roots</summary><pre id="roots"></pre></details>
+  </section>
+</main>
+<footer class="note">Offline snapshot. A minimal set has no smaller subset with the same effect. CLI receipts check replay integrity. Review the source and test the answer separately.</footer>
+<dialog id="detail" aria-labelledby="file">
+  <div class="heading spread"><h2 id="file"></h2><form method="dialog"><button autofocus>Close</button></form></div>
+  <div class="pad"><p id="why"></p><pre id="passage"></pre><p class="note" id="bytes"></p></div>
+</dialog>
+<noscript>Enable local JavaScript to explore these recorded builds.</noscript>
+<script type="application/json" id="data"><!--REPORT--></script>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const data = JSON.parse($('data').textContent)
+const names = mask => data.edits.filter((_, i) => mask & (1 << i)).map(e => e.id).join('+') || 'Base'
+const put = (parent, tag, text, cls = '') => {
+  const el = document.createElement(tag)
+  el.className = cls
+  if (text !== undefined) el.textContent = text
+  parent.append(el)
+  return el
+}
+const button = (parent, text, get, cls) => {
+  const b = put(parent, 'button', text, cls)
+  b.type = 'button'
+  b.addEventListener('click', () => choose(get()))
+  return b
+}
+let mask = data.full
+if (data.passages) $('resultTitle').textContent = 'Select a result to read it'
+function inspect(hit, i) {
+  const check = data.checks[i]
+  const text = data.passages[hit.objectId + '/' + hit.start + '/' + hit.end]
+  const split = text.indexOf('\n\n')
+  const start = split === -1 ? -1 : text.indexOf(check.includes, split + 2)
+  $('file').textContent = hit.file
+  const allowed = check.source.includes(hit.file)
+  $('why').textContent = (allowed ? 'Allowed source. ' : 'Outside the allowed sources. ') +
+    (start < 0 ? 'Required text is absent.' : 'Required text is visible.') +
+    ' Accepted pages include ' + check.source.join(', ') + '.'
+  const pre = $('passage')
+  pre.textContent = start < 0 ? text : text.slice(0, start)
+  if (start >= 0) {
+    put(pre, 'mark', check.includes)
+    pre.append(document.createTextNode(text.slice(start + check.includes.length)))
+  }
+  $('bytes').textContent = 'Bytes [' + hit.start + ', ' + hit.end + ') · ' + hit.objectId
+  $('detail').showModal()
+  $('detail').scrollTop = 0
+}
+$('stats').textContent = data.rows.length + ' builds · ' + data.rows.length * data.checks.length + ' searches'
+$('name').textContent = data.title
+document.title = data.title + ' · Knolo Reducer'
+button($('jump'), 'Base', () => 0)
+button($('jump'), 'Release', () => data.full)
+const edits = data.edits.map((edit, i) => {
+  const b = button($('edits'), undefined, () => mask ^ (1 << i), 'edit')
+  const key = put(b, 'span', edit.id, 'key')
+  if (edit.id.length > 2) { key.style.fontSize = '11px'; key.textContent = String(i + 1) }
+  const info = put(b, 'span')
+  put(info, 'strong', edit.label)
+  put(info, 'small', (edit.id.length > 2 ? edit.id + ' · ' : '') + edit.paths.join(', '))
+  const mark = put(b, 'span', '', 'mark')
+  mark.setAttribute('aria-hidden', 'true')
+  return { b, mark }
+})
+if (!data.rollbacks.length) $('rollbackHint').textContent = 'No edit combination satisfies every check.'
+else if (data.rollbacks[0] === 0) $('rollbackHint').textContent = 'The full release passes every check.'
+else for (const remove of data.rollbacks) button($('repairs'), 'Undo ' + names(remove), () => data.full ^ remove)
+const states = data.rows.map(row => {
+  const b = button($('matrix'), names(row.mask), () => row.mask, 'state')
+  const meter = put(b, 'span', '', 'meter')
+  let label = names(row.mask)
+  for (const c of row.checks) {
+    put(meter, 'i', undefined, c.pass ? '' : 'bad')
+    label += ', ' + c.id + (c.pass ? ' passes' : ' missing')
+  }
+  b.setAttribute('aria-label', label)
+  b.title = label
+  return b
+})
+const queries = data.checks.map(check => {
+  const item = put($('results'), 'article', undefined, 'row')
+  const top = put(item, 'div', undefined, 'spread')
+  put(top, 'h3', check.query)
+  const badge = put(top, 'span')
+  const hint = put(item, 'div', undefined, 'caption')
+  put(hint, 'span', 'Top ' + check.limit + ' · look for')
+  put(hint, 'span', check.includes, 'snip')
+  const hits = put(item, 'div', undefined, 'hits')
+  const options = put(item, 'div', undefined, 'caption')
+  if (check.failures === null) put(options, 'span', 'Already missing in the base build')
+  else if (check.failures.length === 0) put(options, 'span', 'Present in every build')
+  else {
+    put(options, 'span', 'Minimal failing builds')
+    for (const trigger of check.failures) button(options, names(trigger), () => trigger, 'trigger')
+  }
+  return { badge, hits }
+})
+function choose(next) {
+  mask = next
+  const row = data.rows[mask]
+  const count = row.checks.filter(check => check.pass).length
+  $('score').textContent = count + ' of ' + row.checks.length + ' pass'
+  $('score').className = 'chip ' + (count === row.checks.length ? 'pass' : 'miss')
+  $('selected').textContent = names(mask) + ' · mask ' + mask
+  edits.forEach(({ b, mark }, i) => {
+    const enabled = Boolean(mask & (1 << i))
+    b.setAttribute('aria-pressed', enabled)
+    mark.textContent = enabled ? '✓' : '+'
+  })
+  states.forEach((button, i) => button.setAttribute('aria-current', i === mask))
+  queries.forEach(({ badge, hits }, i) => {
+    const result = row.checks[i]
+    badge.className = 'chip ' + (result.pass ? 'pass' : 'miss')
+    badge.textContent = result.pass ? '✓ Found' : '× Missing'
+    hits.replaceChildren()
+    if (!result.hits.length) put(hits, 'span', 'No results', 'note')
+    result.hits.forEach((hit, n) => {
+      const tag = put(hits, data.passages ? 'button' : 'span', (n + 1) + '  ' + hit.file + (hit.qualifies ? ' ✓' : ''), 'hit' + (hit.qualifies ? ' pass' : ''))
+      if (data.passages) tag.addEventListener('click', () => inspect(hit, i))
+      tag.title = hit.objectId + ' · bytes ' + hit.start + '–' + hit.end
+    })
+  })
+  $('roots').textContent = ['SHA-256  ' + row.sha256, 'State    ' + row.stateRoot, ...row.checks.map(r => r.id + '    ' + r.resultRoot)].join('\n')
+}
+choose(data.full)
+</script>
+</body>
+</html>
